@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Lamborghini Murcielago",
+    "price": 699000,
+    "description": "The Lamborghini Murciélago is a sports car produced by Italian automaker Lamborghini between 2001 and 2010. It was the first flagship model produced under Audi ownership and featured a longitudinally-mounted V12 engine.",
+    "url": "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80",
+    "type": "Sports Car"
+  },
+  {
+    "id": 2,
+    "name": "Ferrari 458 Italia",
+    "price": 233509,
+    "description": "The Ferrari 458 Italia is a mid-engine sports car produced by Italian automobile manufacturer Ferrari. The car replaced the Ferrari F430. Its 4.5-litre naturally aspirated V8 engine produces 570 hp and 398 lb-ft of torque.",
+    "url": "https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=600&q=80",
+    "type": "Sports Car"
+  },
+  {
+    "id": 3,
+    "name": "Porsche 911 GT3",
+    "price": 161100,
+    "description": "The Porsche 911 GT3 is a high-performance variant of the Porsche 911 sports car. The GT3 was developed by Porsche Motorsport, and comes with a naturally aspirated 4.0-litre flat-six engine producing 502 hp.",
+    "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80",
+    "type": "Sports Car"
+  },
+  {
+    "id": 4,
+    "name": "McLaren 720S",
+    "price": 299000,
+    "description": "The McLaren 720S is a British sports car manufactured by McLaren Automotive. Built around a carbon fibre monocage chassis, the 720S is powered by a twin-turbocharged 4.0-litre V8 engine producing 710 hp.",
+    "url": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=600&q=80",
+    "type": "Supercar"
+  },
+  {
+    "id": 5,
+    "name": "Bugatti Chiron",
+    "price": 3000000,
+    "description": "The Bugatti Chiron is a mid-engine two-seater sports car developed and manufactured by Bugatti Automobiles. It uses an 8.0-litre quad-turbocharged W16 engine producing 1,479 hp, making it one of the world's most powerful production cars.",
+    "url": "https://images.unsplash.com/photo-1563720223185-11003d516935?w=600&q=80",
+    "type": "Hypercar"
+  },
+  {
+    "id": 6,
+    "name": "Aston Martin DB11",
+    "price": 205600,
+    "description": "The Aston Martin DB11 is a grand tourer produced by British luxury automaker Aston Martin. The DB11 is available with a twin-turbocharged 5.2-litre V12 engine or a twin-turbocharged 4.0-litre V8, and features Aston Martin's aeroblade technology.",
+    "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=80",
+    "type": "Grand Tourer"
+  }
+]

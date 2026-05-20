@@ -1,0 +1,22 @@
+<div class="confirm-page" *ngIf="lastOrder">
+  <div class="confirm-icon">◈</div>
+  <p class="confirm-label">Order Confirmed</p>
+  <h1 class="confirm-title">Thank You,<br><em>{{ lastOrder.firstName }}</em></h1>
+  <p class="order-number">Order #{{ orderNumber }}</p>
+  <div class="confirm-card">
+    <div class="confirm-row">
+      <span class="row-label">Name</span>
+      <span class="row-value">{{ lastOrder.firstName }} {{ lastOrder.lastName }}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="row-label">Shipping To</span>
+      <span class="row-value">{{ lastOrder.address }}, {{ lastOrder.city }}, {{ lastOrder.state }} {{ lastOrder.zip }}</span>
+    </div>
+    <div class="confirm-row">
+      <span class="row-label">Payment</span>
+      <span class="row-value">Card ending in {{ lastOrder.cardNumber.slice(-4) }}</span>
+    </div>
+  </div>
+  <p class="confirm-message">Your vehicle acquisition is being processed. Our concierge team will contact you within 24 hours to arrange delivery.</p>
+  <a routerLink="/" class="btn-home">Return to Fleet</a>
+</div>

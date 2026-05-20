@@ -1,0 +1,25 @@
+<div class="page-hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Curated Exotic Fleet</p>
+    <h1 class="hero-title">Drive the<br><em>Extraordinary</em></h1>
+    <p class="hero-sub">Handpicked hypercars and supercars from the world's finest marques</p>
+  </div>
+</div>
+
+<div class="notification" *ngIf="notification" [class.visible]="notification">
+  <span class="notif-icon">✓</span> {{ notification }}
+</div>
+
+<section class="products-section">
+  <div class="section-header">
+    <span class="section-label">Available Now</span>
+    <h2 class="section-title">Our Fleet</h2>
+  </div>
+  <div class="products-grid">
+    <app-product-item
+      *ngFor="let product of products"
+      [product]="product"
+      (addToCart)="onAddToCart($event)">
+    </app-product-item>
+  </div>
+</section>

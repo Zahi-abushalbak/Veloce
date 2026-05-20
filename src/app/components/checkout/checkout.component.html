@@ -1,0 +1,97 @@
+<div class="checkout-page">
+  <div class="checkout-header">
+    <p class="page-label">Complete Your Order</p>
+    <h1 class="page-title">Checkout</h1>
+  </div>
+
+  <div class="checkout-grid">
+    <form class="checkout-form" (ngSubmit)="onSubmit()" novalidate>
+
+      <section class="form-section">
+        <h2 class="section-title"><span class="step-num">01</span> Personal Information</h2>
+        <div class="form-row">
+          <div class="field-wrap" [class.error]="submitted && formErrors['firstName']">
+            <label class="field-label">First Name *</label>
+            <input type="text" [(ngModel)]="order.firstName" (ngModelChange)="order.firstName = $event" name="firstName" class="field-input" placeholder="John" />
+            <span class="field-error" *ngIf="submitted && formErrors['firstName']">{{ formErrors['firstName'] }}</span>
+          </div>
+          <div class="field-wrap" [class.error]="submitted && formErrors['lastName']">
+            <label class="field-label">Last Name *</label>
+            <input type="text" [(ngModel)]="order.lastName" (ngModelChange)="order.lastName = $event" name="lastName" class="field-input" placeholder="Doe" />
+            <span class="field-error" *ngIf="submitted && formErrors['lastName']">{{ formErrors['lastName'] }}</span>
+          </div>
+        </div>
+        <div class="field-wrap" [class.error]="submitted && formErrors['address']">
+          <label class="field-label">Street Address *</label>
+          <input type="text" [(ngModel)]="order.address" (ngModelChange)="order.address = $event" name="address" class="field-input" placeholder="123 Main Street" />
+          <span class="field-error" *ngIf="submitted && formErrors['address']">{{ formErrors['address'] }}</span>
+        </div>
+        <div class="form-row form-row-3">
+          <div class="field-wrap" [class.error]="submitted && formErrors['city']">
+            <label class="field-label">City *</label>
+            <input type="text" [(ngModel)]="order.city" (ngModelChange)="order.city = $event" name="city" class="field-input" placeholder="New York" />
+            <span class="field-error" *ngIf="submitted && formErrors['city']">{{ formErrors['city'] }}</span>
+          </div>
+          <div class="field-wrap" [class.error]="submitted && formErrors['state']">
+            <label class="field-label">State *</label>
+            <input type="text" [(ngModel)]="order.state" (ngModelChange)="order.state = $event" name="state" class="field-input" placeholder="NY" />
+            <span class="field-error" *ngIf="submitted && formErrors['state']">{{ formErrors['state'] }}</span>
+          </div>
+          <div class="field-wrap" [class.error]="submitted && formErrors['zip']">
+            <label class="field-label">ZIP *</label>
+            <input type="text" [(ngModel)]="order.zip" (ngModelChange)="order.zip = $event" name="zip" class="field-input" placeholder="10001" />
+            <span class="field-error" *ngIf="submitted && formErrors['zip']">{{ formErrors['zip'] }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="section-title"><span class="step-num">02</span> Payment Details</h2>
+        <div class="field-wrap" [class.error]="submitted && formErrors['cardName']">
+          <label class="field-label">Name on Card *</label>
+          <input type="text" [(ngModel)]="order.cardName" (ngModelChange)="order.cardName = $event" name="cardName" class="field-input" placeholder="John Doe" />
+          <span class="field-error" *ngIf="submitted && formErrors['cardName']">{{ formErrors['cardName'] }}</span>
+        </div>
+        <div class="field-wrap" [class.error]="submitted && formErrors['cardNumber']">
+          <label class="field-label">Card Number *</label>
+          <input type="text" [(ngModel)]="order.cardNumber" (ngModelChange)="order.cardNumber = $event" name="cardNumber" class="field-input" placeholder="1234 5678 9012 3456" maxlength="19" />
+          <span class="field-error" *ngIf="submitted && formErrors['cardNumber']">{{ formErrors['cardNumber'] }}</span>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap" [class.error]="submitted && formErrors['expDate']">
+            <label class="field-label">Expiration *</label>
+            <input type="text" [(ngModel)]="order.expDate" (ngModelChange)="order.expDate = $event" name="expDate" class="field-input" placeholder="MM/YY" maxlength="5" />
+            <span class="field-error" *ngIf="submitted && formErrors['expDate']">{{ formErrors['expDate'] }}</span>
+          </div>
+          <div class="field-wrap" [class.error]="submitted && formErrors['cvv']">
+            <label class="field-label">CVV *</label>
+            <input type="text" [(ngModel)]="order.cvv" (ngModelChange)="order.cvv = $event" name="cvv" class="field-input" placeholder="123" maxlength="4" />
+            <span class="field-error" *ngIf="submitted && formErrors['cvv']">{{ formErrors['cvv'] }}</span>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" class="btn-place-order">
+        Place Order — {{ formatPrice(getTotal()) }}
+      </button>
+    </form>
+
+    <div class="order-review">
+      <h2 class="review-title">Order Review</h2>
+      <div class="review-items">
+        <div class="review-item" *ngFor="let item of cartItems">
+          <img [src]="item.product.url" [alt]="item.product.name" class="review-img" />
+          <div class="review-info">
+            <p class="review-name">{{ item.product.name }}</p>
+            <p class="review-qty">Qty: {{ item.quantity }}</p>
+          </div>
+          <p class="review-price">{{ formatPrice(item.product.price * item.quantity) }}</p>
+        </div>
+      </div>
+      <div class="review-total">
+        <span>Total</span>
+        <span class="total-val">{{ formatPrice(getTotal()) }}</span>
+      </div>
+    </div>
+  </div>
+</div>

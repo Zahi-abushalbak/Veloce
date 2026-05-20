@@ -1,0 +1,22 @@
+<div class="product-card" [class.added]="added">
+  <a [routerLink]="['/product', product.id]" class="card-image-wrap">
+    <img [src]="product.url" [alt]="product.name" class="card-image" />
+    <span class="product-type">{{ product.type }}</span>
+  </a>
+  <div class="card-body">
+    <a [routerLink]="['/product', product.id]" class="product-name">{{ product.name }}</a>
+    <p class="product-price">{{ formatPrice(product.price) }}</p>
+    <div class="card-actions">
+      <div class="qty-control">
+        <label class="qty-label">QTY</label>
+        <select [(ngModel)]="quantity" (ngModelChange)="quantity = $event" class="qty-select">
+          <option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{ n }}</option>
+        </select>
+      </div>
+      <button class="btn-add" (click)="onAddToCart()" [class.btn-success]="added">
+        <span *ngIf="!added">Add to Cart</span>
+        <span *ngIf="added">✓ Added</span>
+      </button>
+    </div>
+  </div>
+</div>

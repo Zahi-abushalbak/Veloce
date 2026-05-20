@@ -1,0 +1,165 @@
+.detail-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 100px 2rem 6rem;
+}
+
+.back-bar {
+  margin-bottom: 3rem;
+}
+
+.back-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--gold); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.detail-image-wrap {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.detail-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.detail-type {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: rgba(0,0,0,0.8);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(212,175,55,0.4);
+}
+
+.detail-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.detail-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.detail-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.6rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(212,175,55,0.2);
+  margin: 2rem 0;
+}
+
+.detail-description {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 2.5rem;
+}
+
+.purchase-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qty-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.qty-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.qty-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.25);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  outline: none;
+  width: 120px;
+}
+
+.btn-purchase {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: var(--gold);
+  border: none;
+  color: #000;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-purchase:hover {
+  background: #e8c84a;
+}
+
+.btn-purchase.btn-success {
+  background: rgba(100, 200, 100, 0.15);
+  border: 1px solid rgba(100, 200, 100, 0.5);
+  color: #6dc96d;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  font-family: 'DM Mono', monospace;
+  color: rgba(255,255,255,0.4);
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

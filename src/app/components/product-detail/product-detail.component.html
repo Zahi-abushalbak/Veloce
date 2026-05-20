@@ -1,0 +1,36 @@
+<div class="detail-page" *ngIf="product; else loading">
+  <div class="back-bar">
+    <a routerLink="/" class="back-link">← Back to Fleet</a>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-image-wrap">
+      <img [src]="product.url" [alt]="product.name" class="detail-image" />
+      <span class="detail-type">{{ product.type }}</span>
+    </div>
+    <div class="detail-info">
+      <p class="detail-id">Model #{{ product.id.toString().padStart(3, '0') }}</p>
+      <h1 class="detail-name">{{ product.name }}</h1>
+      <p class="detail-price">{{ formatPrice(product.price) }}</p>
+      <div class="divider"></div>
+      <p class="detail-description">{{ product.description }}</p>
+      <div class="purchase-controls">
+        <div class="qty-wrap">
+          <label class="qty-label">Quantity</label>
+          <select [(ngModel)]="quantity" (ngModelChange)="quantity = $event" class="qty-select">
+            <option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{ n }}</option>
+          </select>
+        </div>
+        <button class="btn-purchase" (click)="onAddToCart()" [class.btn-success]="added">
+          <span *ngIf="!added">Add to Cart — {{ formatPrice(product.price * quantity) }}</span>
+          <span *ngIf="added">✓ Added to Cart</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading-state">
+    <p>Loading vehicle details...</p>
+  </div>
+</ng-template>
